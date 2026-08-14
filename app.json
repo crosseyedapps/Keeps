@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Keeps",
+    "slug": "keeps",
+    "version": "1.0.0",
+    "scheme": "keeps",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.keeps.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Keeps records a 10-second sound whenever you tap Keep this moment.",
+        "NSLocationWhenInUseUsageDescription": "Keeps can attach the approximate place and weather to a moment you keep."
+      }
+    },
+    "android": {
+      "package": "com.keeps.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#F4F1EA",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": ["RECORD_AUDIO", "ACCESS_COARSE_LOCATION"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-splash-screen",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Keeps records a 10-second sound whenever you tap Keep this moment."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Keeps can attach the approximate place and weather to a moment you keep."
+        }
+      ]
+    ]
+  }
+}
