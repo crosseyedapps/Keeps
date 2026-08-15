@@ -38,6 +38,23 @@ function PinShape({ color, size, children }: { color: string; size: number; chil
   );
 }
 
+function majorityFeelingColor(cluster: KeepCluster): string {
+  const counts = new Map<string, number>();
+  for (const keep of cluster.keeps) {
+    counts.set(keep.feeling, (counts.get(keep.feeling) ?? 0) + 1);
+  }
+  let topFeeling = cluster.keeps[0].feeling;
+  let topCount = 0;
+  for (const keep of cluster.keeps) {
+    const count = counts.get(keep.feeling) ?? 0;
+    if (count > topCount) {
+      topCount = count;
+      topFeeling = keep.feeling;
+    }
+  }
+  return feelingById(topFeeling).color;
+}
+
 export function MapClusterMarker({ cluster }: { cluster: KeepCluster }) {
   if (cluster.keeps.length === 1) {
     const feeling = feelingById(cluster.keeps[0].feeling);
@@ -49,7 +66,7 @@ export function MapClusterMarker({ cluster }: { cluster: KeepCluster }) {
   }
 
   return (
-    <PinShape color={colors.sageDark} size={40}>
+    <PinShape color={majorityFeelingColor(cluster)} size={40}>
       <Text style={styles.clusterText}>{cluster.keeps.length}</Text>
     </PinShape>
   );

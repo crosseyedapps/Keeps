@@ -34,6 +34,15 @@ export default function Settings() {
         <View style={styles.group}>
           <Pressable
             style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
+            onPress={() => router.push('/about')}
+          >
+            <Feather name="feather" size={18} color={colors.sage} />
+            <Text style={styles.rowLabel}>About Keeps</Text>
+            <Feather name="chevron-right" size={18} color={colors.textFaint} />
+          </Pressable>
+          <View style={styles.divider} />
+          <Pressable
+            style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}
             onPress={() => router.push('/how-to-use')}
           >
             <Feather name="compass" size={18} color={colors.sage} />
